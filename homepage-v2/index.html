@@ -527,21 +527,21 @@
     </div>
     <div class="articles">
       <a class="article">
-        <div class="article__photo article__photo--brand" aria-hidden="true"></div>
+        <div class="article__photo"><img src="../assets/blog-judgment.jpg" alt="Hand holding a gavel over a stack of legal documents" loading="lazy"></div>
         <div class="article__text">
           <span class="label-sm">Bankruptcy</span>
           <div class="article__titles"><h3>Is it too late to file bankruptcy if I have a judgment in Florida?</h3><p>What a court judgment means for your options, and what filing can still stop.</p></div>
         </div>
       </a>
       <a class="article">
-        <div class="article__photo article__photo--brand" aria-hidden="true"></div>
+        <div class="article__photo"><img src="../assets/blog-car-loan.jpg" alt="Car key resting on a car sale contract" loading="lazy"></div>
         <div class="article__text">
           <span class="label-sm">Rebuilding credit</span>
           <div class="article__titles"><h3>How soon can I get a car loan after bankruptcy in Florida?</h3><p>What to expect from lenders after a discharge, and how to rebuild toward a fair rate.</p></div>
         </div>
       </a>
       <a class="article">
-        <div class="article__photo article__photo--brand" aria-hidden="true"></div>
+        <div class="article__photo"><img src="../assets/blog-no-court.jpg" alt="Bankruptcy petition form with a calculator and pen" loading="lazy"></div>
         <div class="article__text">
           <span class="label-sm">The process</span>
           <div class="article__titles"><h3>Is there a way to file bankruptcy in Florida without going to court?</h3><p>What the process involves, and when you may need to appear.</p></div>
@@ -700,6 +700,25 @@
     e.preventDefault();
     e.currentTarget.classList.add('is-sent');
   });
+  // Booking card: show the next five weekdays so the dates never go stale
+  (function () {
+    var days = document.querySelectorAll('.booking__days .day');
+    var range = document.querySelector('.booking__head span');
+    if (!days.length || !range) return;
+    var d = new Date(); d.setHours(12, 0, 0, 0);
+    if (d.getDay() === 6) d.setDate(d.getDate() + 2); else if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    var names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var first, last;
+    days.forEach(function (btn) {
+      while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1);
+      btn.querySelector('span').textContent = names[d.getDay()];
+      btn.querySelector('b').textContent = d.getDate();
+      btn.setAttribute('aria-label', names[d.getDay()] + ' ' + mon[d.getMonth()] + ' ' + d.getDate());
+      if (!first) first = new Date(d); last = new Date(d);
+      d.setDate(d.getDate() + 1);
+    });
+    range.textContent = mon[first.getMonth()] + ' ' + first.getDate() + ' \u2013 ' + mon[last.getMonth()] + ' ' + last.getDate();
+  })();
   // Booking card: pick a day and a time (visual only)
   [['.day'],['.slot']].forEach(function (g) {
     var items = document.querySelectorAll(g[0]);
