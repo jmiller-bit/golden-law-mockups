@@ -1,0 +1,209 @@
+/* Fixes + responsive layer. Loaded after style.css (and v2.css). */
+
+:root { --gold-text: #8a5f00; }
+
+/* ---------- Additions used by the corrected copy ---------- */
+.nav__toggle { display: none; }
+.nav__menu .nav__menu-call { display: none; }
+
+.legal__agency { font-weight: 700; font-size: 15px; line-height: 1.5; color: #fff; text-align: center; }
+
+.video-tag {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  display: flex; flex-direction: column; gap: 2px; padding: 22px 18px 16px;
+  background: linear-gradient(to bottom, rgba(6,26,85,.85), #061a55 40%); color: #fff; font-weight: 600; font-size: 15px; line-height: 1.2;
+}
+.video-tag small { font-weight: 700; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); }
+.v2 .booking__video .video-tag { padding: 14px 14px 10px; }
+
+.article__photo--brand {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(246,208,110,.35), rgba(246,208,110,0) 45%),
+    linear-gradient(151.7deg, #1847d6 0%, #0d33a3 40%, #08216e 100%);
+}
+
+/* Two resources now (ghost card removed) */
+.tools-more { grid-template-columns: repeat(2, 1fr); }
+
+/* Visible keyboard focus */
+a:focus-visible, button:focus-visible, summary:focus-visible, .day:focus-visible, .slot:focus-visible {
+  outline: 2px solid var(--gold-light); outline-offset: 2px;
+}
+
+/* Let long values wrap anywhere they used to be forced onto one line */
+.facts li, .why-file__item, .why-file__title { white-space: normal; }
+
+/* ---------- Tablet / small laptop ---------- */
+@media (max-width: 1180px) {
+  body { min-width: 0; overflow-x: hidden; }
+  .container { padding-left: 40px; padding-right: 40px; }
+  .h2 { font-size: 40px; }
+
+  /* nav: collapse menu */
+  .nav { position: relative; background: #0a2a86; }
+  .nav .container { flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; gap: 12px; }
+  .nav__toggle {
+    display: inline-flex; align-items: center; justify-content: center; margin-left: auto; order: 2;
+    width: 44px; height: 44px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,.4); background: transparent; cursor: pointer;
+  }
+  .nav__actions { order: 1; margin-left: auto; }
+  .nav__phone { display: none; }
+  .nav__menu {
+    display: none; order: 3; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0;
+    border-top: 1px solid rgba(255,255,255,.15);
+  }
+  .nav.is-open .nav__menu { display: flex; }
+  .nav__menu a { padding: 14px 4px; font-size: 17px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .nav__menu .nav__menu-call { display: flex; font-weight: 700; color: var(--gold-light); }
+  .v2 .nav .container { height: auto; }
+
+  /* hero */
+  .hero > .container { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 0; }
+  .hero__copy, .v2 .hero__copy { width: 100%; padding: 56px 0 24px; gap: 40px; }
+  .hero h1 { font-size: 64px; }
+  .hero__media { padding-bottom: 56px; width: 100%; }
+  .video-card, .booking { width: 100%; max-width: 560px; margin: 0 auto; }
+  .video-card { height: auto; }
+  .video-card__frame { height: auto; aspect-ratio: 470 / 492; }
+
+  /* section heads */
+  .practice .section-head__title, .chapters .section-head__title, .team .section-head__title,
+  .process .section-head__title, .tools .section-head__title, .guides .section-head__title,
+  .reviews__aside .section-head__title, .faq__intro .section-head__title { width: auto; }
+  .section-head, .head-split { flex-direction: column; align-items: flex-start; gap: 20px; }
+
+  .practice, .chapters, .about, .reviews, .tools, .faq { padding: 72px 0; }
+  .team, .process, .guides { padding: 64px 0 72px; }
+  .book { padding: 64px 0; }
+
+  .practice-grid { grid-template-columns: repeat(2, 1fr); }
+  .chapter-cards { grid-template-columns: 1fr; }
+  .why-file { flex-wrap: wrap; gap: 14px 28px; }
+
+  .about .container { flex-direction: column; gap: 40px; }
+  .about__video { width: 100%; max-width: 640px; height: auto; aspect-ratio: 600 / 520; }
+  .about__heading { width: auto; }
+
+  .attorneys { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+  .step__marker::after { display: none; }
+
+  .reviews .container { flex-direction: column; gap: 40px; }
+  .reviews__aside { width: 100%; gap: 28px; }
+  .reviews__aside .section-head__title { width: auto; }
+
+  .tools-main { grid-template-columns: 1fr; }
+  .articles { grid-template-columns: repeat(2, 1fr); }
+
+  .faq .container { flex-direction: column; gap: 40px; }
+  .faq__intro { width: 100%; }
+  .faq__intro .section-head__title { width: auto; }
+
+  .book .container { flex-direction: column; align-items: stretch; gap: 40px; }
+  .book__copy { width: 100%; padding-right: 0; }
+  .book__sub { width: auto; }
+  .contact-form { width: 100%; }
+
+  .footer__cols { flex-wrap: wrap; gap: 36px 40px; }
+  .footer__brand { width: 100%; }
+  .footer__col { flex: 1 1 200px; padding-top: 0; }
+  .footer__col--contact { flex: 1 1 240px; }
+  .areas { flex-wrap: wrap; gap: 8px 16px; }
+  .areas span { white-space: normal; }
+  .legal__row { flex-wrap: wrap; gap: 14px 24px; justify-content: center; text-align: center; }
+  .legal__row > p, .legal__links { flex: 0 0 auto; }
+  .legal__links { justify-content: center; }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 720px) {
+  .container { padding-left: 20px; padding-right: 20px; }
+  .h2 { font-size: 32px; }
+  .lead, .about__p1, .team__sub, .faq__sub, .book__sub { font-size: 16px; }
+
+  .topbar { height: auto; }
+  .topbar .container { padding-top: 8px; padding-bottom: 8px; gap: 12px; }
+  .topbar__item { font-size: 12px; white-space: normal; }
+
+  .nav__logo { width: 168px; height: 51px; }
+  .nav__cta { display: none; }
+
+  .eyebrow { white-space: normal; font-size: 13px; }
+
+  .hero__copy, .v2 .hero__copy { padding: 40px 0 16px; gap: 32px; }
+  .hero__main { gap: 28px; }
+  .hero__text, .v2 .hero__text { gap: 24px; }
+  .hero h1 { font-size: 44px; }
+  .hero__sub { font-size: 17px; }
+  .v2 .hero__mission { font-size: 22px; }
+  .hero__actions { flex-direction: column; align-items: stretch; gap: 12px; }
+  .hero__actions .btn { width: 100%; }
+  .hero__trust { flex-wrap: wrap; gap: 20px 24px; }
+  .trust-divider { display: none; }
+  .trust-item, .trust-rating__stars, .trust-rating__note { white-space: normal; }
+  .hero__media { padding-bottom: 40px; }
+  .video-card { padding: 12px 12px 14px; border-radius: 16px; }
+
+  .practice, .chapters, .about, .reviews, .tools, .faq { padding: 56px 0; }
+  .team, .process, .guides { padding: 52px 0 56px; }
+  .book { padding: 52px 0; }
+  .practice .container, .chapters .container, .team .container, .process .container, .tools .container, .guides .container { gap: 32px; }
+
+  .practice-grid, .attorneys, .steps, .articles, .tools-more, .points, .testimonials { grid-template-columns: 1fr; }
+  .practice-card { padding: 28px 24px 24px; }
+
+  .chapter-card { flex-direction: column; gap: 8px; padding: 28px 24px; }
+  .chapter-card__num { font-size: 96px; }
+  .chapter-card h3 { font-size: 26px; }
+  .why-file { flex-direction: column; align-items: flex-start; padding: 20px; }
+
+  .about__video { aspect-ratio: 4 / 4.4; }
+  .about__caption { left: 16px; right: 16px; top: auto; bottom: 16px; gap: 16px; justify-content: space-between; }
+  .about__caption-text { white-space: normal; gap: 6px; }
+  .about__caption-text strong { font-size: 20px; }
+  .about .play-btn { width: 64px; height: 64px; flex-shrink: 0; }
+
+  .attorney__photo { height: 380px; }
+  .attorney__name-row { flex-wrap: wrap; gap: 8px; }
+  .attorney h3 { white-space: normal; }
+
+  .step { padding-right: 0; }
+  .rating-card__scores { gap: 36px; }
+  .rating-card__big { font-size: 68px; }
+  .review blockquote { min-height: 0; }
+  .review__name { white-space: normal; }
+
+  .tool { flex-direction: column; padding: 24px; }
+  .tool__preview { width: 100%; }
+  .tool h3 { font-size: 24px; }
+  .resource--book { flex-direction: row; align-items: flex-start; }
+
+  .faq-item summary span:first-child { font-size: 19px; }
+  .ask-card__links a { white-space: normal; font-size: 17px; }
+
+  .article__photo { height: 180px; }
+
+  .book__steps div { white-space: normal; }
+  .contact-form { padding: 24px 20px; }
+  .field-row { grid-template-columns: 1fr; }
+
+  .footer__col, .footer__col--contact { flex: 1 1 100%; }
+  .footer__phone { white-space: normal; }
+  .areas { align-items: flex-start; flex-direction: column; }
+  .credit { white-space: normal; }
+
+  .vmodal { padding: 16px; }
+  .vmodal__close { top: -48px; }
+
+  /* v2 booking card */
+  .booking { padding: 14px 14px 18px; border-radius: 16px; }
+  .booking__head { flex-wrap: wrap; gap: 4px 12px; white-space: normal; }
+  .booking__video { height: auto; aspect-ratio: 16 / 9; }
+  .booking__call { flex-wrap: wrap; white-space: normal; }
+  .booking__times { flex-wrap: wrap; }
+  .booking__times .slot { flex: 1 1 calc(50% - 8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
